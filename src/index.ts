@@ -4,6 +4,8 @@ import dotenv from 'dotenv';
 import connectDB from './config/database';
 import authRoutes from './routes/auth';
 import adminRoutes from './routes/admin';
+import collectionRoutes from './routes/collections';
+import flashcardRoutes from './routes/flashcards';
 
 dotenv.config();
 
@@ -32,6 +34,8 @@ app.get('/health', (req, res) => {
 
 app.use('/api/auth', authRoutes);
 app.use('/api/admin', adminRoutes);
+app.use('/api/collections', collectionRoutes);
+app.use('/api/flashcards', flashcardRoutes);
 
 app.use((err: Error, req: express.Request, res: express.Response, next: express.NextFunction) => {
   console.error('Error:', err.message);
@@ -56,6 +60,8 @@ app.listen(PORT, () => {
   console.log(`🔗 Health check: http://localhost:${PORT}/health`);
   console.log(`🔐 Auth API: http://localhost:${PORT}/api/auth`);
   console.log(`⚡ Admin API: http://localhost:${PORT}/api/admin`);
+  console.log(`📚 Collections API: http://localhost:${PORT}/api/collections`);
+  console.log(`🗂️ Flashcards API: http://localhost:${PORT}/api/flashcards`);
 });
 
 export default app; 
